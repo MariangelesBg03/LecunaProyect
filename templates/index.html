@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Sistema de Condominio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Registro de Usuario</h2>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="/registro" method="POST">
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" name="nombre" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+                <label>Apellido</label>
+                <input type="text" name="apellido" required>
+            </div>
+            <div class="form-group">
+                <label>Apartamento</label>
+                <input type="text" name="apartamento" required placeholder="Ej: 4-B">
+            </div>
+            <div class="form-group">
+                <label>Número de Placa</label>
+                <input type="text" name="placa" required placeholder="Placa del vehículo">
+            </div>
+            <div class="form-group">
+                <label>Tipo de Vehículo</label>
+                <select name="tipo">
+                    <option value="carro">Carro</option>
+                    <option value="moto">Moto</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Correo Electrónico</label>
+                <input type="email" name="correo" required>
+            </div>
+            <div class="form-group">
+                <label>Teléfono Personal</label>
+                <input type="text" name="telefono" required>
+            </div>
+            <div class="form-group">
+                <label>Teléfono Secundario (Opcional)</label>
+                <input type="text" name="telefono_sec">
+            </div>
+
+            <button type="submit" class="btn-submit">Siguiente Paso</button>
+        </form>
+    </div>
+</body>
+</html>
